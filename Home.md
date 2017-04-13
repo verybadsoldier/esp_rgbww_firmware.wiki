@@ -1,4 +1,13 @@
-# Overview about modifications to the original firmware
+# General Notes
+This is a firmware modification based on the great RGBWWLed firmware from Patrick Jahns (https://github.com/patrickjahns/esp_rgbww_firmware). There is also an updated FHEM module 32_LedController.pm to utilize the new functions.
+
+# Installation
+It can be installed using the OTA update with this URL:
+`http://rgbww.dronezone.de/release/version.json`
+
+Be aware that this is currently not a secure HTTPS connection and MITM attacks are possible!
+
+# Modifications to the original Firmware
 * seperated channels featuring independently controllable and animated queues
 * JSON-RPC event server notfiying about current state changes and fade events via TCP
 * flag "requeue" for animations to allow for custom designed animation loops
@@ -12,7 +21,7 @@
 * new queue modes "front" and "front_reset" to insert animations at the front of the queue
 * probably some more...
 
-# JSON-RPC Event Server
+## JSON-RPC Event Server
 A TCP server running on port 9090 publishes event messages to all connected clients (max. 4 clients).
 
 ## Color Status Message
@@ -24,7 +33,7 @@ Every time an animation finished there will be a notification event sent. When a
 <XML-RPC
 
 ## Requeue Flag
-There is a special flag called `requeue`which can be assigned to animations. When an animation flagged by `requeue` finishes then it will immediately re-added to the back of the queue resulting in a looped animation queue. There can be several queue entries flagged with `requeue` which will result in different animations being looped.
+There is a special flag called `requeue` which can be assigned to animations. When an animation flagged by `requeue` finishes then it will immediately re-added to the back of the queue resulting in a looped animation queue. There can be several queue entries flagged with `requeue` which will result in different animations being looped.
 In the JSON message a parameter named `r` is used to indicate a color command meant for requeueing.
 
 ## Named Animations
@@ -61,7 +70,7 @@ Instead of this also a JSON array can be sent to issue multiple commands in a si
 
 ## Channel Animation Control
 There are some new commands available to control processing of animation channels. These commands are available:
-* `pause`: Freezes the current animation immediately by stopping the processing of the animation. The animation queue is not touched and will continue to run on the next color command which is not back queued. Also command `continue`can be used to continue processing.
+* `pause`: Freezes the current animation immediately by stopping the processing of the current animation. The content of the animation queue is not affected and will continue to run on the next color command which uses a queue policy different from `back`. Also command `continue` can be used to continue processing.
 * `continue`: This will continue the processing of a paused animation
 * `stop`: Stops the current animation immediately and also wipes the queue completely
 * `skip`: The currently running animation will be skipped by removing it from the queue. The next animation in the queue will immediately start to process.
@@ -79,3 +88,11 @@ Despite there is a channel parameter this command will affect all channels.
 
 ## Blink Command
 This command can be used to let one or more channels blink. This command will be executed immediately and cannot be queued. Afterwards all animations will continue to run from the state before the blink. With the parameter `channels` the command can be parameterized to blink on one or more channels. Without this parameter in HSV mode the brightness channel will be used and in RAW mode both warm white and cold white channels will be used.
+
+## Queue Policies
+There are now 4 queue policies available. The queue policy decides about how the issued animation will be inserted into the queue.
+
+* `single`: the current queue will be cleared and replaced with the provided animation
+* `back`: the animation will be appended to the queue and therefore executed after all other queue entries are finished
+* `front`: the animation will be inserted at the front of the queue. This means it will be executed immediately. The current animation will continue to execute right after the new animation finished at the exact same position it had previously.
+* `front_reset`: Same as `front` but the current animation will be reset which means that it will start from the beginning taking the new start position into account.
