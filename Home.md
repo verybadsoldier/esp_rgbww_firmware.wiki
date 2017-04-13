@@ -5,6 +5,9 @@ This is a firmware modification based on the great RGBWWLed firmware from Patric
 It can be installed using the OTA update with this URL:
 `http://rgbww.dronezone.de/release/version.json`
 
+Use this URL for the testing (unstable) version of the firmware:
+`http://rgbww.dronezone.de/testing/version.json`
+
 Be aware that this is currently not a secure HTTPS connection and MITM attacks are possible!
 
 # Modifications to the original Firmware
