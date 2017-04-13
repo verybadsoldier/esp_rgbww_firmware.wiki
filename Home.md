@@ -21,6 +21,18 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 * new queue modes "front" and "front_reset" to insert animations at the front of the queue
 * probably some more...
 
+## Extended Color Commands
+In all color commands (HSV and RGB) it is allowed to omit channels that should not be affected by the command. Those channels will be ignored and they will just continue processing their current animation queue.
+
+### Relative Color Values
+Instead of using absolute values for color targets also relative values can be used. Relative values start with the characters `+` or `-`. Hue values will be mapped to a circle. When sending a hue value of `+40` when the current hue `340`will result in a target hue of `20`.
+Saturation and brightness values will be capped to values of `0`to `100`.
+
+### Example:
+`{ "hsv" : { "h" : "+45", "v" : 70 } }`
+
+This would increase the current hue value by +45 and set the brightness to 70. The saturation value won't be affected.
+            
 ## JSON-RPC Event Server
 A TCP server running on port 9090 publishes event messages to all connected clients (max. 4 clients).
 
@@ -39,9 +51,6 @@ In the JSON message a parameter named `r` is used to indicate a color command me
 ## Named Animations
 When using the parameter `name` in a JSON message a user-defined name can be assigned to an animation. This named will be included in `Animation Finished Message`. This is useful for detecting if particular animations are finished.
 
-## Relative Color Values
-Instead of using absolute values for color targets also relative values can be used. Relative values start with the characters `+` or `-`. Hue values will be mapped to a circle. When sending a hue value of `+40` when the current hue `340`will result in a target hue of `20`.
-Saturation and brightness values will be capped to values of `0`to `100`.
 
 ## Multiple Commands in a Request
 Usually there is one command in a HTTP-POST request which looks for example like this (single JSON object):
@@ -90,7 +99,7 @@ Despite there is a channel parameter this command will affect all channels.
 This command can be used to let one or more channels blink. This command will be executed immediately and cannot be queued. Afterwards all animations will continue to run from the state before the blink. With the parameter `channels` the command can be parameterized to blink on one or more channels. Without this parameter in HSV mode the brightness channel will be used and in RAW mode both warm white and cold white channels will be used.
 
 ## Queue Policies
-There are now 4 queue policies available. The queue policy decides about how the issued animation will be inserted into the queue.
+There are now 4 queue policies available. The queue policy decides about how the issued animation will be inserted into the queue of the affected channel.
 
 * `single`: the current queue will be cleared and replaced with the provided animation
 * `back`: the animation will be appended to the queue and therefore executed after all other queue entries are finished
