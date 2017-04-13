@@ -76,3 +76,6 @@ The channel command will only be executed on the hue and the brightness channel.
 `{channels:[]}`
 
 Despite there is a channel parameter this command will affect all channels.
+
+## Blink Command
+This command can be used to let one or more channels blink. This command will be executed immediately and cannot be queued. Afterwards all animations will continue to run from the state before the blink. With the parameter `channels` the command can be parameterized to blink on one or more channels. Without this parameter in HSV mode the brightness channel will be used and in RAW mode both warm white and cold white channels will be used.
