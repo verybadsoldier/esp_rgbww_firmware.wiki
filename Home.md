@@ -36,30 +36,63 @@ In all color commands (HSV and RGB) it is allowed to omit channels that should n
 Instead of using absolute values for color targets also relative values can be used. Relative values start with the characters `+` or `-`. Hue values will be mapped to a circle. When sending a hue value of `+40` when the current hue `340`will result in a target hue of `20`.
 Saturation and brightness values will be capped to values of `0`to `100`.
 
-### Example:
-`{ "hsv" : { "h" : "+45", "v" : 70 } }`
+**Example:**
+```
+{ "hsv" : { "h" : "+45", "v" : 70 } }
+```
 
 This would increase the current hue value by +45 and set the brightness to 70. The saturation value won't be affected.
             
 ## JSON-RPC Event Server
-A TCP server running on port 9090 publishes event messages to all connected clients (max. 4 clients).
+A TCP server running on port 9090 publishes event messages to all connected clients (max. 4 clients). All messages have an ID which is an integer incremented with every message.
 
-## Color Status Message
-Every 500 ms a color status message will be sent if the color status changed:
-<example XML-RPC>
+### Color Status Message
+Every 500 ms a color status message will be sent if the color status changed.
 
-## Animation Finished Message
-Every time an animation finished there will be a notification event sent. When a custom named was assigned to the animation then this name will be included in the message (see `Named Animations`).
-<XML-RPC
+**Example:**
+```
+{"jsonrpc":"2.0","method":"color_event","params":{"h":66.10,"s":100.00,"v":100.00,"ct":2700},"id":1130}
+```
+### Animation Finished Message
+Every time an animation finishes a notification event will be sent. When a custom named was assigned to the animation then this name will be included in the message (see `Named Animations`). If no name was assigen then `name` will be an empty string.
+
+**Example:**
+```
+{"jsonrpc":"2.0","method":"transition_finished","params":{"name":"myFade"},"id":1356}
+```
+
+### Keep-Alive Messages
+Every 60 seconds the controller will send a keep-alive notification indicating that it is up and running.
+
+**Example:**
+```
+{"jsonrpc":"2.0","method":"keep_alive","params":{},"id":1163}
+```
 
 ## Requeue Flag
 There is a special flag called `requeue` which can be assigned to animations. When an animation flagged by `requeue` finishes then it will immediately re-added to the back of the queue resulting in a looped animation queue. There can be several queue entries flagged with `requeue` which will result in different animations being looped.
 In the JSON message a parameter named `r` is used to indicate a color command meant for requeueing.
 
+**Example:**
+```
+{
+  "hsv":{"ct":2700,"h":"+40"},
+  "t":2000,
+  "cmd":"fade",
+  "r":"true"
+}
+```
 ## Named Animations
 When using the parameter `name` in a JSON message a user-defined name can be assigned to an animation. This named will be included in `Animation Finished Message`. This is useful for detecting if particular animations are finished.
-
-
+```
+{
+  "hsv":{"ct":2700,"v":"100"},
+  "d":1,
+  "t":2000,
+  "cmd":"fade",
+  "name":"makebright"
+}
+```
 ## Multiple Commands in a Request
 Usually there is one command in a HTTP-POST request which looks for example like this (single JSON object):
 ```
