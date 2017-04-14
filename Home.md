@@ -11,6 +11,7 @@ A stable version can be installed using the OTA update with this URL:
 (this is currently the original firmware 0.3.1)
 
 Use this URL for the testing (unstable) version of the firmware:
+
 `http://rgbww.dronezone.de/testing/version.json`
 
 Be aware that this is currently not a secure HTTPS connection and MITM attacks are possible!
