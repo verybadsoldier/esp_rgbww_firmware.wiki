@@ -8,6 +8,7 @@ There is also an updated FHEM module 32_LedController.pm to utilize the new func
 A stable version can be installed using the OTA update with this URL:
 
 `http://rgbww.dronezone.de/release/version.json`
+(this is currently the original firmware 0.3.1)
 
 Use this URL for the testing (unstable) version of the firmware:
 `http://rgbww.dronezone.de/testing/version.json`
