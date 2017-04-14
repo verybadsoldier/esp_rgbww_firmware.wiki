@@ -96,9 +96,21 @@ When using the parameter `name` in a JSON message a user-defined name can be ass
 ## Multiple Commands in a Request
 Usually there is one command in a HTTP-POST request which looks for example like this (single JSON object):
 ```
+{ "cmds" : [
 {
-  "raw":{"g":"550", "r" : 0, "cw" : 0},
-  "t":20000,
+  "hsv":{"ct":2700,"h":"150"},
+  "d":1,
+  "t":10000,
+  "cmd":"fade"
+},
+{
+  "hsv":{"ct":2700,"h":"20"},
+  "d":1,
+  "t":10000,
+  "cmd":"fade",
+  "q":"back"
+}
+]
 }
 ```
 
