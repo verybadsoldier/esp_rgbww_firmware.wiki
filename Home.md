@@ -26,6 +26,7 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 * command "skip" to skip current animation and jump to next animation (also for individual channels)
 * command "blink" to issue configurable instant blink actions (also for individual channels)
 * new queue modes "front" and "front_reset" to insert animations at the front of the queue
+* updated to Sming 3.1.2
 * probably some more...
 
 ## Independent Animation Channels
