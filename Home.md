@@ -140,7 +140,11 @@ There are some new commands available to control processing of animation channel
 All these commands can be parameterized by a parameter `channel` which is a JSON array of one or more channel abbreviations (`h`, `s`, `v`, `r`, `g`, `b`, `cw` and `ww`). If this parameter is passed then the command is only executed for individual channels. If no channel parameters are passed (or the array is empty) then the command is executed for all channels:
 
 ### Examples
-`{channels:["h","v"]}`
+```
+{
+  "channels":["s", "v"]
+}
+```
 
 The channel command will only be executed on the hue and the brightness channel. Saturation channel will not be affected.
 
@@ -150,6 +154,16 @@ Despite there is a channel parameter this command will affect all channels.
 
 ## Blink Command
 This command can be used to let one or more channels blink. This command will be executed immediately and cannot be queued. Afterwards all animations will continue to run from the state before the blink. With the parameter `channels` the command can be parameterized to blink on one or more channels. Without this parameter in HSV mode the brightness channel will be used and in RAW mode both warm white and cold white channels will be used.
+Also the parameter `t`can be used to specify the blink time in ms.
+
+**Example:**
+```
+{
+  "channels":["s", "v"],
+  "t":1500
+}
+```
+Blinks for 1,5 s on channel saturation and brightness.
 
 ## Queue Policies
 There are now 4 queue policies available. The queue policy decides about how the issued animation will be inserted into the queue of the affected channel.
