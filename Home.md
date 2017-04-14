@@ -1,8 +1,12 @@
 # General Notes
-This is a firmware modification based on the great RGBWWLed firmware from Patrick Jahns (https://github.com/patrickjahns/esp_rgbww_firmware). There is also an updated FHEM module 32_LedController.pm to utilize the new functions.
+This is a firmware modification based on the great RGBWWLed firmware from Patrick Jahns (https://github.com/patrickjahns/esp_rgbww_firmware). Big thanks to Patrick for his work.
+
+There is also an updated FHEM module 32_LedController.pm to utilize the new functions:
+[https://github.com/verybadsoldier/esp_rgbww_fhemmodule](https://github.com/verybadsoldier/esp_rgbww_fhemmodule)
 
 # Installation
-It can be installed using the OTA update with this URL:
+A stable version can be installed using the OTA update with this URL:
+
 `http://rgbww.dronezone.de/release/version.json`
 
 Use this URL for the testing (unstable) version of the firmware:
@@ -10,14 +14,14 @@ Use this URL for the testing (unstable) version of the firmware:
 
 Be aware that this is currently not a secure HTTPS connection and MITM attacks are possible!
 
-# Modifications to the original Firmware
+# Overview of Modifications
 * seperated channels featuring independently controllable and animated queues
-* JSON-RPC event server notfiying about current state changes and fade events via TCP
+* JSON-RPC event server notfiying about state changes via TCP (like current color and fade events)
 * flag "requeue" for animations to allow for custom designed animation loops
 * fades can be assigned a name which is used in fade events
 * relative values are allowed in color commands (e.g. +10 for hue)
-* color commands are allowed to contain only selected channels (e.g. modifying saturation animation without touching hue animation)
-* possible to send multiple commands in one HTTP request (for efficiency)
+* color commands can modify only selected channels (e.g. modifying saturation animation without touching hue animation)
+* possibility to send multiple commands in a single HTTP request (for efficiency)
 * new commands to "pause", "continue" and "stop" fades (also for individual channels)
 * command "skip" to skip current animation and jump to next animation (also for individual channels)
 * command "blink" to issue configurable instant blink actions (also for individual channels)
