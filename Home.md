@@ -17,6 +17,13 @@ Use this URL for the testing (unstable) version of the firmware:
 Be aware that this is currently not a secure HTTPS connection and MITM attacks are possible!
 
 # Overview of Modifications
+___
+-vbs2b
+* device synchronization by commands (MQTT)
+* device synchronization by current color (MQTT)
+* clock synchronization (MQTT) *experimental*
+___
+-vbs1b
 * seperated channels featuring independently controllable and animated queues
 * JSON-RPC event server notfiying about state changes via TCP (like current color and fade events)
 * flag "requeue" for animations to allow for custom designed animation loops
@@ -30,6 +37,26 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 * new queue modes "front" and "front_reset" to insert animations at the front of the queue
 * updated to Sming 3.1.2
 * probably some more...
+
+## MQTT
+The device can connect to a MQTT broker to receive and publish messages. MQTT can be enabled using the config setting `config->network->mqtt-enabled`. The MQTT broker can be configured using the settings:
+```
+network->mqtt-server
+network->mqtt-port
+network->mqtt-username
+```
+
+When the controller publishes messages to the broker then used topic always begins with a configurable prefix followed by the device name. It will have this format:
+```
+<prefix>/<device_name>/<message_specific_topic>
+```
+
+The `prefix` can be configured using the configuration setting `network->mqtt-topic_base`. `device_name` is configured in `general->device_name`.
+
+**Example:**
+
+If the `topic_prefix` is set to `myHome/kitchen` and device name is `led1` then the topic used to publish color commands would be:
+```myHome/kitchen/led1/command```
 
 ## Independent Animation Channels
 Each channel (H,S,V,CT, R,G,V,WW,CW) is split up into completely independent entities having their own animation queues. So while an animation is running on one channel the queues of the other channels can be altered without affecting the running animation. So for example you can issue a hue fade which is running for some time. While it is running you can decide to turn down the brightness (also with a fade if you wish) without affecting the hue animation.
