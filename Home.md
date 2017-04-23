@@ -39,11 +39,11 @@ ___
 * probably some more...
 
 ## MQTT
-The device can connect to a MQTT broker to receive and publish messages. MQTT can be enabled using the config setting `config->network->mqtt-enabled`. The MQTT broker can be configured using the settings:
+The device can connect to a MQTT broker to receive and publish messages. MQTT can be enabled using the config setting `network/mqtt-enabled`. The MQTT broker can be configured using the settings:
 ```
-network->mqtt-server
-network->mqtt-port
-network->mqtt-username
+network/mqtt-server
+network/mqtt-port
+network/mqtt-username
 ```
 
 When the controller publishes messages to the broker then used topic always begins with a configurable prefix followed by the device name. It will have this format:
@@ -51,7 +51,7 @@ When the controller publishes messages to the broker then used topic always begi
 <prefix>/<device_name>/<message_specific_topic>
 ```
 
-The `prefix` can be configured using the configuration setting `network->mqtt-topic_base`. `device_name` is configured in `general->device_name`.
+The `prefix` can be configured using the configuration setting `network/mqtt-topic_base`. `device_name` is configured in `general/device_name`.
 
 **Example:**
 
@@ -65,11 +65,11 @@ One or more devices can be synchronized in different ways:
 * In case you are using a server-based solution to control the devices then you can just send all color commands to a all devices. This is similar to the MQTT-based command synchronization but has lower command latency and does not require an MQTT broker. For FHEM look here: https://github.com/verybadsoldier/esp_rgbww_fhemmodule/wiki#slave-sync
 
 ### Command Synchronization
-For this operation mode on of the devices has to be configured as the command master. To do this the config setting `sync->cmd_master_enabled` has to be set to `true`.
+For this operation mode on of the devices has to be configured as the command master. To do this the config setting `sync/cmd_master_enabled` has to be set to `true`.
 The device will then publish all received color commands to the topic `<topic_prefix>/<device_name>/command`.
 
-All devices meant to be slave have to be configured to be command slaves. To do this the config setting `sync->cmd_slave_enabled`has to be set to `true`.
-Also the topic for the slaves has to be configured where they should listen for commands. This can be done by setting `sync->cmd_slave_topic`.
+All devices meant to be slave have to be configured to be command slaves. To do this the config setting `sync/cmd_slave_enabled`has to be set to `true`.
+Also the topic for the slaves has to be configured where they should listen for commands. This can be done by setting `sync/cmd_slave_topic`.
 
 **You will need to restart both master and slaves devices after changing those settings!**
 
@@ -79,8 +79,8 @@ For long-running fades you might experience color differences since master and s
 
 Let's say we have three devices `myLed1`, `myLed2` and `myLed3`. We want `myLed2` and `myLed3` to be slaves of the master `myLed1`. Our example `topic_base` is `home/`.
 
-So on `myLed1` we set `sync->cmd_master_enabled` to `true`. The master will now publish commands to the topic `home/myLed1/command`.
-For both `myLed2` and `myLed3` we set `sync->cmd_slave_enabled` to `true`. And we set `sync->cmd_slave_topic` to `home/myLed1/command`.
+So on `myLed1` we set `sync/cmd_master_enabled` to `true`. The master will now publish commands to the topic `home/myLed1/command`.
+For both `myLed2` and `myLed3` we set `sync/cmd_slave_enabled` to `true`. And we set `sync/cmd_slave_topic` to `home/myLed1/command`.
 
 After rebooting all devices should be in sync if send to commands to master.
 
@@ -88,7 +88,17 @@ After rebooting all devices should be in sync if send to commands to master.
 All devices have their own internal clocks that do not run all exactly the same speed. When using command based device synchronization this might lead to slightly differently executed fade timings. Especially for very long-running fades this can be a problem.
 To compensate for this it is possible to synchonrize the clocks of multiple devices. This will make sure that all devices will execute the (nearly) exact same fade timings. To use this one device has to be "clock master". The device will publish its current clock in regular intervals. Other devices then can be "clock slaves" by receiving the clock signal of the master and modify their clocks accordingly.
 
-To make one device the "clock master" the setting `sync->color_master_enabled` has to be set to `true`. Clock message will then be published regularly to the topic `<topic_base>/<device_name>/clock`.
+To make one device the "clock master" the setting `sync/color_master_enabled` has to be set to `true`. Clock message will then be published regularly to the topic `<topic_base>/<device_name>/clock`.
+The publishing interval can be configured by the setting `sync/clock_master_interval`. The default value `10` should be fine in normal use though.
+
+For all devices that should be clock slaves the setting `sync/color_slave_enabled` has to be set to `true`. In addition the MQTT topic for receiving clock messages has to be configured using the setting `sync/cmd_slave_topic`.
+
+**Example:**
+
+Let's say we have three devices `myLed1`, `myLed2` and `myLed3`. We want `myLed2` and `myLed3` to be clock slaves of the master `myLed1`. Our example `topic_base` is `home/`.
+
+So on `myLed1` we set `sync/clock_master_enabled` to `true`. The master will now publish clock messages to the topic `home/myLed1/clock`.
+For both `myLed2` and `myLed3` we set `sync/clock_slave_enabled` to `true`. And we set `sync/clock_slave_topic` to `home/myLed1/clock`.
 
 ## Independent Animation Channels
 Each channel (H,S,V,CT, R,G,V,WW,CW) is split up into completely independent entities having their own animation queues. So while an animation is running on one channel the queues of the other channels can be altered without affecting the running animation. So for example you can issue a hue fade which is running for some time. While it is running you can decide to turn down the brightness (also with a fade if you wish) without affecting the hue animation.
