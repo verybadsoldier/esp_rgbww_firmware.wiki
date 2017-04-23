@@ -58,6 +58,32 @@ The `prefix` can be configured using the configuration setting `network->mqtt-to
 If the `topic_prefix` is set to `myHome/kitchen` and device name is `led1` then the topic used to publish color commands would be:
 ```myHome/kitchen/led1/command```
 
+## Device Synchronization / Slave Mode
+One or more devices can be synchronized in different ways:
+* Command synchronization: all color commands the master receives will be published to the MQTT broker. Any other device can subscribe to to the command topic of the master to execute the same command.
+* Step synchronization: the master publishes its current color values every time it changes to the MQTT broker. Any other device can subscribe to that color topic and set itself to the same color. This method is not recommended cause of high network usage and it will lead to rough color fades on the slaves.
+* In case you are using a server-based solution to control the devices then you can just send all color commands to a all devices. This is similar to the MQTT-based command synchronization but has lower command latency and does not require an MQTT broker. For FHEM look here: https://github.com/verybadsoldier/esp_rgbww_fhemmodule/wiki#slave-sync
+
+### Command Synchronization
+For this operation mode on of the devices has to be configured as the command master. To do this the config setting `sync->cmd_master_enabled` has to be set to `true`.
+The device will then publish all received color commands to the topic `<topic_prefix>/<device_name>/command`.
+
+All devices meant to be slave have to be configured to be command slaves. To do this the config setting `sync->cmd_slave_enabled`has to be set to `true`.
+Also the topic for the slaves has to be configured where they should listen for commands. This can be done by setting `sync->cmd_slave_topic`.
+
+**You will need to restart both master and slaves devices after changing those settings!**
+
+For long-running fades you might experience color differences since master and slave devices are executing color fades on their and might get out of sync due misaligned internal clocks. To fix this please follow the section `Clock Synchronization`.
+
+**Example:**
+
+Let's say we have three devices `myLed1`, `myLed2` and `myLed3`. We want `myLed2` and `myLed3` to be slaves of the master `myLed1`. Our example `topic_base` is `home/`.
+
+So on `myLed1` we set `sync->cmd_master_enabled` to `true`. The master will now publish commands to the topic `home/myLed1/command`.
+For both `myLed2` and `myLed3` we set `sync->cmd_slave_enabled` to `true`. And we set `sync->cmd_slave_topic` to `home/myLed1/command`.
+
+After rebooting all devices should be in sync if send to commands to master.
+
 ## Independent Animation Channels
 Each channel (H,S,V,CT, R,G,V,WW,CW) is split up into completely independent entities having their own animation queues. So while an animation is running on one channel the queues of the other channels can be altered without affecting the running animation. So for example you can issue a hue fade which is running for some time. While it is running you can decide to turn down the brightness (also with a fade if you wish) without affecting the hue animation.
 
