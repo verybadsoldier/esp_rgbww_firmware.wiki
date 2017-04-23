@@ -91,7 +91,16 @@ To compensate for this it is possible to synchronize the clocks of multiple devi
 To make one device the "clock master" the setting `sync/color_master_enabled` has to be set to `true`. Clock message will then be published regularly to the topic `<topic_base>/<device_name>/clock`.
 The publishing interval can be configured by the setting `sync/clock_master_interval`. The default value `10` should be fine in normal use though.
 
-For all devices that should be clock slaves the setting `sync/color_slave_enabled` has to be set to `true`. In addition the MQTT topic for receiving clock messages has to be configured using the setting `sync/cmd_slave_topic`.
+For all devices that should be clock slaves the setting `sync/color_slave_enabled` has to be set to `true`. In addition the MQTT topic for receiving clock messages has to be configured using the setting `sync/clock_slave_topic`.
+
+To check if clock synchronization is working correctly on each received clock message on the slave a `clock_slave_status` message will be published. This message will contain the current step offset to the master and the current clock interval in microseconds.
+
+A `clock_slave_status` message from the event server looks like this:
+```
+{"jsonrpc":"2.0","method":"clock_slave_status","params":{"offset":1,"current_interval":19941},"id":948}
+```
+
+On MQTT the the current step offset will be published to `<topic_base>/<device_name>/clock_slave_offset` and the current clock interval to ``<topic_base>/<device_name>/clock_interval`.
 
 **Example:**
 
