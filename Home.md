@@ -84,6 +84,12 @@ For both `myLed2` and `myLed3` we set `sync->cmd_slave_enabled` to `true`. And w
 
 After rebooting all devices should be in sync if send to commands to master.
 
+### Clock Synchronization
+All devices have their own internal clocks that do not run all exactly the same speed. When using command based device synchronization this might lead to slightly differently executed fade timings. Especially for very long-running fades this can be a problem.
+To compensate for this it is possible to synchonrize the clocks of multiple devices. This will make sure that all devices will execute the (nearly) exact same fade timings. To use this one device has to be "clock master". The device will publish its current clock in regular intervals. Other devices then can be "clock slaves" by receiving the clock signal of the master and modify their clocks accordingly.
+
+To make one device the "clock master" the setting `sync->color_master_enabled` has to be set to `true`. Clock message will then be published regularly to the topic `<topic_base>/<device_name>/clock`.
+
 ## Independent Animation Channels
 Each channel (H,S,V,CT, R,G,V,WW,CW) is split up into completely independent entities having their own animation queues. So while an animation is running on one channel the queues of the other channels can be altered without affecting the running animation. So for example you can issue a hue fade which is running for some time. While it is running you can decide to turn down the brightness (also with a fade if you wish) without affecting the hue animation.
 
