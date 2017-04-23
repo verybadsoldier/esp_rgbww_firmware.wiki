@@ -100,7 +100,7 @@ A `clock_slave_status` message from the event server looks like this:
 {"jsonrpc":"2.0","method":"clock_slave_status","params":{"offset":1,"current_interval":19941},"id":948}
 ```
 
-On MQTT the the current step offset will be published to `<topic_base>/<device_name>/clock_slave_offset` and the current clock interval to ``<topic_base>/<device_name>/clock_interval`.
+On MQTT the the current step offset will be published to `<topic_base>/<device_name>/clock_slave_offset` and the current clock interval to `<topic_base>/<device_name>/clock_interval`.
 
 **Example:**
 
