@@ -73,7 +73,7 @@ Also the topic to listen for commands has to be configured for the slaves. This 
 
 **You will need to restart both master and slaves devices after changing those settings!**
 
-For long-running fades you might experience color differences since master and slave devices are executing color fades on their own and might get out-of-sync due to drifting internal clocks. To fix this please follow the section `Clock Synchronization`.
+For long-running fades you might experience color differences since master and slave devices are executing color fades on their own and might get out-of-sync due to drifting internal clocks. To fix this please follow the section [Clock Synchronization](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#clock-synchronization). 
 
 **Example:**
 
