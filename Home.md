@@ -18,6 +18,11 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 
 # Overview of Modifications
 ___
+-vbs4b
+* improved clock synchronization
+* added publish message to display slave clock sync status
+* fixed bug that showed transition finished messages multiple times
+___
 -vbs2b
 * device synchronization by commands (MQTT)
 * device synchronization by direct color (MQTT)
