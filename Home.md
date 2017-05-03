@@ -18,6 +18,10 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 
 # Overview of Modifications
 ___
+-vbs5b
+* added option to pass a ramp speed instead of a ramp time
+* again improved synchronization accuracy
+___
 -vbs4b
 * improved clock synchronization
 * added publish message to display slave clock sync status
@@ -256,6 +260,32 @@ The channel command will only be executed on the hue and the brightness channel.
 `{channels:[]}`
 
 Despite there is a channel parameter this command will affect all channels.
+
+## Ramp Speed
+Usually ramps are issued using a fixed ramp time which specifies a timespan in which the ramp will be executed:
+```
+"t":1000
+```
+
+When using parameter `s` instead of `t` it is also possible to specify a fixed ramp speed when issuing a fade command:
+```
+"s":536.7
+```
+
+When using a ramp speed then the time the fade will need to execute will differ depending on the starting value. The speed is defined as **percentage points (or hue degrees) per minute**.
+
+**Example:**
+```
+{  
+   "q":"single",
+   "hsv":{  
+      "v":"100"
+   },
+   "s":"7",
+   "cmd":"fade"
+}
+```
+This will issue a fade from the current brightness to a value of `100` with a speed of `7` percentage points per minute. So for example if the current brightness is `65` then the fade will take `5` minutes to reach the target value of `100`.
 
 ## Blink Command
 This command can be used to let one or more channels blink. Blink is a regular animation as a fade or as a set command. Therefore the same flags are supported as for the color commands (queue, requeue etc.). Additionally with the parameter `channels` the command can be parameterized to blink on one or more channels. Without this parameter in HSV mode the brightness channel will be used and in RAW mode both warm white and cold white channels will be used.
