@@ -68,7 +68,7 @@ If the `topic_prefix` is set to `myHome/kitchen` and device name is `led1` then 
 ```myHome/kitchen/led1/command```
 
 ## Device Synchronization / Slave Mode
-One or more devices can be synchronized in different ways:
+One or more devices can be synchronized in different ways. **You should not enable more than one color synchronization mode at once as it might lead to undesired results.** These mode are available:
 * Command Synchronization: all color commands the master receives will be published to the MQTT broker. Any other device can subscribe to the command topic of the master and execute the same command. This will keep the slaves in sync.
 * Direct Color Synchronization: the master publishes its current color values to the MQTT broker every time the color changes. Any other device can subscribe to that color topic and set itself to the same color.
 * In case you are using a server-based solution to control the devices then you can just send all color commands to all devices. This is similar to the MQTT-based command synchronization but has lower command latency and does not require an MQTT broker. For FHEM look here: https://github.com/verybadsoldier/esp_rgbww_fhemmodule/wiki#slave-sync
