@@ -21,6 +21,8 @@ ___
 -vbs5b
 * added option to pass a ramp speed instead of a ramp time
 * again improved synchronization accuracy
+* fixed crash in configuration handling after upgrade from the original firmware
+* avoid unneccesary color savings to file system
 ___
 -vbs4b
 * improved clock synchronization
