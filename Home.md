@@ -75,6 +75,10 @@ One or more devices can be synchronized in different ways. **You should not enab
 * Direct Color Synchronization: the master publishes its current color values to the MQTT broker every time the color changes. Any other device can subscribe to that color topic and set itself to the same color.
 * In case you are using a server-based solution to control the devices then you can just send all color commands to all devices. This is similar to the MQTT-based command synchronization but has lower command latency and does not require an MQTT broker. For FHEM look here: https://github.com/verybadsoldier/esp_rgbww_fhemmodule/wiki#slave-sync
 
+**So what is the recommended way to use?**
+
+The best results can currently be achieved by using the command synchronization with MQTT in combination with clock synchroniazion. Direct color commands should be disabled.
+
 ### Command Synchronization
 For this operation mode one of the devices has to be configured as the command master. To do this the config setting `sync/cmd_master_enabled` has to be set to `true`.
 The device will then publish all received color commands to the topic `<topic_prefix>/<device_name>/command`.
