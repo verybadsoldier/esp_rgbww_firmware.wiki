@@ -18,6 +18,9 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 
 # Overview of Modifications
 ___
+-vbs6
+* fixed inverted CW <-> WW channels
+
 -vbs5b
 * added option to pass a ramp speed instead of a ramp time
 * again improved synchronization accuracy
