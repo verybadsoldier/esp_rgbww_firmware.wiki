@@ -168,10 +168,13 @@ The server can be enabled/disabled by using the configuration setting `events/se
 ### Color Status Message
 Every 500 ms a color status message will be sent if the color status changed. The interval can be configured by config setting `events/color_interval_ms` .
 
+The field `mode` will show the mode the controller is currently in. It can be `raw` or `hsv`. When in mode `hsv` then there will be a field `hsv` in the message that contains the HSV values.
+
 **Example:**
 ```
-{"jsonrpc":"2.0","method":"color_event","params":{"h":66.10,"s":100.00,"v":100.00,"ct":2700},"id":1130}
+{"jsonrpc":"2.0","method":"color_event","params":{"mode":"hsv","raw":{"r":0,"g":638,"b":442,"ww":379,"cw":6},"hsv":{"h":161.58,"s":62.37,"v":100.00,"ct":2746}},"id":63}
 ```
+
 ### Animation Finished Message
 Every time an animation finishes a notification event will be sent. When a custom named was assigned to the animation then this name will be included in the message (see `Named Animations`). If no name was assigen then `name` will be an empty string.
 
