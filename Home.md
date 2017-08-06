@@ -19,7 +19,7 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 # Overview of Modifications
 ___
 -vbs7
-* replace event hsv_event and raw_event by color_event. So raw values will always be available
+* EventServer: replaced event hsv_event and raw_event by color_event. So raw values will always be available
 
 -vbs6
 * fixed inverted CW <-> WW channels
