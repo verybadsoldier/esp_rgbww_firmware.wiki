@@ -176,7 +176,7 @@ The field `mode` will show the mode the controller is currently in. It can be `r
 ```
 
 ### Animation Finished Message
-Every time an animation finishes a notification event will be sent. When a custom named was assigned to the animation then this name will be included in the message (see `Named Animations`). If no name was assigen then `name` will be an empty string.
+Every time a named animation (see `Named Animations`) finishes a notification event will be sent. The name will be included in the message .
 
 **Example:**
 ```
