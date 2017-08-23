@@ -176,11 +176,11 @@ The field `mode` will show the mode the controller is currently in. It can be `r
 ```
 
 ### Animation Finished Message
-Every time a named animation (see `Named Animations`) finishes a notification event will be sent. The name will be included in the message .
+Every time a named animation (see `Named Animations`) finishes a notification event will be sent. The name will be included in the message. The parameter `requeued` states if the animation has been requeued to the queue. When `false` then the animation finished and got removed from the queue.
 
 **Example:**
 ```
-{"jsonrpc":"2.0","method":"transition_finished","params":{"name":"myFade"},"id":1356}
+{"jsonrpc":"2.0","method":"transition_finished","params":{"name":"myFade", "requeued":true},"id":1356}
 ```
 
 ### Keep-Alive Messages
