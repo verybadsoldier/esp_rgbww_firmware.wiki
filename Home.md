@@ -176,7 +176,7 @@ The field `mode` will show the mode the controller is currently in. It can be `r
 ```
 
 ### Animation Finished Message
-Every time a named animation (see `Named Animations`) finishes a notification event will be sent. The name will be included in the message. The parameter `requeued` states if the animation has been requeued to the queue. When `false` then the animation finished and got removed from the queue.
+Every time a named animation (see `Named Animations`) finishes a notification event will be sent. The name will be included in the message. The parameter `requeued` states if the animation has been requeued to the queue. Usually this is `false` and means that the animation finished and got removed from the queue. For animations with `requeue` flag this value can also be `true` which means that the animation has been finished once but has been requeued to the queue.
 
 **Example:**
 ```
