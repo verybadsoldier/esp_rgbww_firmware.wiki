@@ -18,42 +18,6 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 
 # Overview of Modifications
 ___
--vbs7
-* EventServer: replaced event hsv_event and raw_event by color_event. So raw values will always be available
-
--vbs6
-* fixed inverted CW <-> WW channels
-
--vbs5b
-* added option to pass a ramp speed instead of a ramp time
-* again improved synchronization accuracy
-* fixed crash in configuration handling after upgrade from the original firmware
-* avoid unneccesary color savings to file system
-___
--vbs4b
-* improved clock synchronization
-* added publish message to display slave clock sync status
-* fixed bug that showed transition finished messages multiple times
-___
--vbs2b
-* device synchronization by commands (MQTT)
-* device synchronization by direct color (MQTT)
-* clock synchronization (MQTT)
-___
--vbs1b
-* seperated channels featuring independently controllable and animated queues
-* JSON-RPC event server notfiying about state changes via TCP (like current color and fade events)
-* flag "requeue" for animations to allow for custom designed animation loops
-* fades can be assigned a name which is used in fade events
-* relative values are allowed in color commands (e.g. +10 for hue)
-* color commands can modify only selected channels (e.g. modifying saturation animation without touching hue animation)
-* possibility to send multiple commands in a single HTTP request (for efficiency)
-* new commands to "pause", "continue" and "stop" fades (also for individual channels)
-* command "skip" to skip current animation and jump to next animation (also for individual channels)
-* command "blink" to issue configurable instant blink actions (also for individual channels)
-* new queue modes "front" and "front_reset" to insert animations at the front of the queue
-* updated to Sming 3.1.2
-* probably some more...
 
 ## MQTT
 The device can connect to an MQTT broker to receive and publish messages. MQTT can be enabled using the config setting `network/mqtt-enabled`. The MQTT broker can be configured using the settings:
@@ -331,3 +295,41 @@ There are now 4 queue policies available. The queue policy decides about how the
   "q" : "front"
 }
 ```
+
+# Change History
+-vbs7
+* EventServer: replaced event hsv_event and raw_event by color_event. So raw values will always be available
+
+-vbs6
+* fixed inverted CW <-> WW channels
+
+-vbs5b
+* added option to pass a ramp speed instead of a ramp time
+* again improved synchronization accuracy
+* fixed crash in configuration handling after upgrade from the original firmware
+* avoid unneccesary color savings to file system
+___
+-vbs4b
+* improved clock synchronization
+* added publish message to display slave clock sync status
+* fixed bug that showed transition finished messages multiple times
+___
+-vbs2b
+* device synchronization by commands (MQTT)
+* device synchronization by direct color (MQTT)
+* clock synchronization (MQTT)
+___
+-vbs1b
+* seperated channels featuring independently controllable and animated queues
+* JSON-RPC event server notfiying about state changes via TCP (like current color and fade events)
+* flag "requeue" for animations to allow for custom designed animation loops
+* fades can be assigned a name which is used in fade events
+* relative values are allowed in color commands (e.g. +10 for hue)
+* color commands can modify only selected channels (e.g. modifying saturation animation without touching hue animation)
+* possibility to send multiple commands in a single HTTP request (for efficiency)
+* new commands to "pause", "continue" and "stop" fades (also for individual channels)
+* command "skip" to skip current animation and jump to next animation (also for individual channels)
+* command "blink" to issue configurable instant blink actions (also for individual channels)
+* new queue modes "front" and "front_reset" to insert animations at the front of the queue
+* updated to Sming 3.1.2
+* probably some more...
