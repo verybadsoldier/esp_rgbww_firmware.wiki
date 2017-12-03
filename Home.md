@@ -25,6 +25,7 @@ The device can connect to an MQTT broker to receive and publish messages. MQTT c
 network/mqtt-server
 network/mqtt-port
 network/mqtt-username
+network/mqtt-password
 ```
 
 When the controller publishes messages to the broker then the used topic always begins with a configurable prefix followed by the device name. It will have this format:
