@@ -298,6 +298,9 @@ There are now 4 queue policies available. The queue policy decides about how the
 ```
 
 # Change History
+-vbs9
+* MQTT: Fixed username/password
+
 -vbs7
 * EventServer: replaced event hsv_event and raw_event by color_event. So raw values will always be available
 
