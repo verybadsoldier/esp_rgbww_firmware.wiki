@@ -27,6 +27,7 @@ network/mqtt-port
 network/mqtt-username
 network/mqtt-password
 ```
+MQTT is currently used to synchronize multiple devices (see next chapter for details) and to publish events indicating finished animations.
 
 When the controller publishes messages to the broker then the used topic always begins with a configurable prefix followed by the device name. It will have this format:
 ```
