@@ -298,6 +298,16 @@ There are now 4 queue policies available. The queue policy decides about how the
 }
 ```
 
+## Output Pin Configuration
+The firmware is designed to run on a ESP-12F and the output pin configuration is designed accordingly. However it is possible to use the firmware for other chips as well (for example on a ESP-12E). Using another chip might need a different output pin configuration. This can be done by modifying the config parameter `pin_config`. The value is a comma-seperated string of five numbers. Each number indicates a pin number used for a specific output. The order is `red`, `green`, `blue`, `warmwhite`, `coldwhite`. A custom string suitable for any custom pin configuration can be entered as needed.
+
+**Example pin configurations:**
+
+| Chip Type     | Pin Configuration String |
+| -- | -- |
+| Default / ESP-12F  | 13,12,14,5,4  |
+| ESP-12E  | 13,12,14,4,5  |
+
 # Change History
 -vbs9
 * MQTT: Fixed username/password
