@@ -303,7 +303,7 @@ The firmware is designed to run on a ESP-12F and the output pin configuration is
 
 Using another chip might need a different output pin configuration. This can be done by modifying the config parameter `pin_config`. 
 
-The value is a comma-seperated string of five numbers. Each number indicates a pin number used for a specific output. The order is `red`, `green`, `blue`, `warmwhite`, `coldwhite`. A custom string suitable for any custom pin configuration can be entered as needed.
+The value is a comma-seperated string of five numbers. Each number is indicating a pin number used for a specific output channel. The order is `red`, `green`, `blue`, `warmwhite`, `coldwhite`. A custom string suitable for any custom pin configuration can be entered as needed.
 
 
 **Example pin configurations:**
