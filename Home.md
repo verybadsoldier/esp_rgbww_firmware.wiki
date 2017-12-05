@@ -314,6 +314,9 @@ The value is a comma-seperated string of five numbers. Each number is indicating
 | ESP-12E  | 13,12,14,4,5  |
 
 # Change History
+-vbs10:
+* Added output pin configuration
+
 -vbs9
 * MQTT: Fixed username/password
 
