@@ -4,19 +4,38 @@ This is a firmware modification based on the great RGBWWLed firmware from Patric
 There is also an updated FHEM module 32_LedController.pm to utilize the new functions:
 [https://github.com/verybadsoldier/esp_rgbww_fhemmodule](https://github.com/verybadsoldier/esp_rgbww_fhemmodule)
 
+# Modifications
+This is a (probably incomplete) list of changes, bugfixes and new features.
+* Updated to Sming 3.1.2
+* Designed for ESP8266 ESP-12F but other chips are also supported by customizable pin configuration
+* MQTT support
+* Device sychronization between multiple devices (includes accurate clock synchronization)
+* TCP-Server for JSON realtime events (e.g. color status message and animation finished events)
+* Relative commands (+/- xxx)
+* Command requeuing (enabling animation loops)
+* Pausing and continuing of animations
+* Independent color channels (e.g. send command to `hue` channel without affecting other channels)
+* Multiple commands in a single request
+* Different queue policies for animation commands
+* Instant blink commands
+* Ramp speed - ramp timing can be specified as ramp speed instead of just ramp time
+* Fixed inaccurate ramp timings
+* Improved saving of current color
+* more...
+
 # Installation
 A stable version can be installed using the OTA update with this URL:
 
 `http://rgbww.dronezone.de/release/version.json`
 (this is currently the original firmware 0.3.1)
 
-Use this URL for the testing (unstable) version of the firmware:
+Use this URL for the new version of the firmware (vbs):
 
 `http://rgbww.dronezone.de/testing/version.json`
 
 Be aware that this is currently not a secure HTTPS connection and MITM attacks are possible!
 
-# Overview of Modifications
+# Description of Modifications
 ___
 
 ## MQTT
