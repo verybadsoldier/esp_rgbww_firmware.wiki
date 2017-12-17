@@ -24,12 +24,15 @@ This is a (probably incomplete) list of changes, bugfixes and new features.
 * more...
 
 # Installation
-A stable version can be installed using the OTA update with this URL:
+There are different flavors of this firmware available. All flavors can be updated using an OTA update URL.
+
+Available flavors:
+
+**Stable**
 
 `http://rgbww.dronezone.de/release/version.json`
-(this is currently the original firmware 0.3.1)
 
-Use this URL for the new version of the firmware (vbs):
+**Testing**
 
 `http://rgbww.dronezone.de/testing/version.json`
 
