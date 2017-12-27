@@ -6,7 +6,7 @@ There is also an updated FHEM module 32_LedController.pm to utilize the new func
 
 # Modifications
 This is a (probably incomplete) list of changes, bugfixes and new features.
-* Updated to Sming 3.1.2
+* Updated to Sming 3.5
 * Designed for ESP8266 ESP-12F but other chips are also supported by customizable pin configuration
 * MQTT support
 * Device sychronization between multiple devices (includes accurate clock synchronization)
