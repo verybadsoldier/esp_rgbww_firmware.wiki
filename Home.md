@@ -336,6 +336,8 @@ The value is a comma-seperated string of five numbers. Each number is indicating
 | ESP-12E  | 13,12,14,4,5  |
 
 # Change History
+-vbs17:
+* Bugfix: Fix crashes on parallel HTTP requests
 -vbs16:
 * Feature: Updated to Sming 3.5
 * Bugfix: TCP connection handling. Added some elements to JSON info structure
