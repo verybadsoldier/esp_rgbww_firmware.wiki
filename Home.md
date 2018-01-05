@@ -98,7 +98,7 @@ All devices have their own internal clocks that do not run all exactly on the sa
 To compensate for this it is possible to synchronize the clocks of multiple devices. This will make sure that all devices will execute the (nearly) exact same fade timings. To use this one device has to be "clock master". The device will publish its current clock in regular intervals. Other devices then can be "clock slaves" by receiving the clock signal of the master and modify their clocks accordingly to match the clock of the master.
 
 To make one device the "clock master" the setting `sync/color_master_enabled` has to be set to `true`. Clock message will then be published regularly to the topic `<topic_base>/<device_name>/clock`.
-The publishing interval can be configured by the setting `sync/clock_master_interval`. The default value `10` should be fine in normal use though.
+The publishing interval can be configured by the setting `sync/clock_master_interval`. The default value `30` should be fine in normal use though.
 
 For all devices that should be clock slaves the setting `sync/color_slave_enabled` has to be set to `true`. In addition the MQTT topic for receiving clock messages has to be configured using the setting `sync/clock_slave_topic`.
 
