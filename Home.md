@@ -154,7 +154,7 @@ A TCP server running on port 9090 publishes event messages to all connected clie
 The server can be enabled/disabled by using the configuration setting `events/server_enabled`.
 
 ### Color Status Message
-Every 500 ms a color status message will be sent (only if the color status has changed since the last message). The interval can be configured by config setting `events/color_interval_ms`. A value of `0` disables color status messages completely.
+Every 500 ms a color status message will be sent (only if the color status has changed since the last message). The interval can be configured by config setting `events/color_interval_ms`. A value of `-1` disables color status messages completely.
 
 The field `mode` will show the mode the controller is currently in. It can be `raw` or `hsv`. When in mode `hsv` then there will be a field `hsv` in the message that contains the HSV values.
 
