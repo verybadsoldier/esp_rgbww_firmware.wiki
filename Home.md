@@ -155,7 +155,7 @@ The server can be enabled/disabled by using the configuration setting `events/se
 
 ### Color Status Message
 Every 500 ms a color status message will be sent (only if the color status has changed since the last message). The interval can be configured by config setting `events/color_interval_ms`. A value of `-1` disables color status messages completely.
-The color status message will also be sent if an animation on any channel finished (independently of the interval messages). This is done to get final states as soon as possible.
+The color status message will also be sent if an animation on any channel finished (independently of `events/color_interval_ms`). This is done to get final channel states as soon as possible. The config setting `events/color_mininterval_ms` can be used to limit the rate of color status messages globablly (otherwise very-short animations could trigger messages faster than `events/color_interval_ms`).
 
 The field `mode` will show the mode the controller is currently in. It can be `raw` or `hsv`. When in mode `hsv` then there will be a field `hsv` in the message that contains the HSV values.
 
@@ -166,6 +166,7 @@ The field `mode` will show the mode the controller is currently in. It can be `r
 
 ### Animation Finished Message
 Every time a named animation (see `Named Animations`) finishes a notification event will be sent. The name will be included in the message. The parameter `requeued` states if the animation has been requeued to the queue. Usually this is `false` and means that the animation finished and got removed from the queue. For animations with `requeue` flag this value can also be `true` which means that the animation has been finished once but has been requeued to the queue.
+The rate of this message can be limited using the config setting `events/transfin_interval_ms`. A value of `-1` will disable this limit.
 
 **Example:**
 ```
