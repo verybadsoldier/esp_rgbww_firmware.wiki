@@ -338,7 +338,17 @@ The value is a comma-seperated string of five numbers. Each number is indicating
 | ESP-12E  | 13,12,14,4,5  |
 
 # Change History
--vbs17:
+-vbs30:
+Feature: webapp updated to shojo6 (thanks!)
+Feature: Added "uptime" in info message
+Improvement: Better handling of clock syncs when clock master reboots
+Improvement: Removed custom version string. Solely use Git version string now for consistent versioning
+Improvement: improved stability
+Improvement: compiled with SMING Release settings (no serial debug output)
+Bugfix: Fixed webclient crash when SSIDs with non-ASCII characters appear (SSID will be ignored!)
+Bugfix: Fixed MQTT clock sync drift
+
+-vbs17 (withdrawn):
 * Bugfix: Fix crashes on parallel HTTP requests
 -vbs16:
 * Feature: Updated to Sming 3.5
