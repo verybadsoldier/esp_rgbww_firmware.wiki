@@ -339,6 +339,7 @@ The value is a comma-seperated string of five numbers. Each number is indicating
 
 ## Startup Color (>= vbs33)
 The initial color shown after boot can be configured using the config parameter `color/startup_color`. When the value is `last` then the the controller will regularly save the current color to the flash and will restore this last seen color upon boot.
+
 Otherwise the value has to be a color string matching the format `<hue>,<sat>,<val>` or `<hue>,<sat>,<val>,<ct>`. This will result in a fixed color which is shown on every boot. In this mode no color states will be written to flash at runtime.
 
 # Change History
