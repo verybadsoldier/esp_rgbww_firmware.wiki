@@ -346,6 +346,14 @@ Otherwise the value has to be a color string matching the format `<hue>,<sat>,<v
 When supplying a malformed color string then it will crash the controller resulting in an infinite boot loop which needs to be fixed by a serial flash. So make sure to only supply a color string in the format described above!
 
 # Change History
+4.0.0-rc4
+* Bugfix: actually use `config-color-colortemp-cw` and `config-color-colortemp-ww` as range for color temperature
+
+4.0.0-rc2
+* Bugifx: switch back to regular PCM implementation due to subtle flickering when fading
+
+...
+
 -vbs30:
 * Feature: webapp updated to shojo6 (thanks!)
 * Feature: Added "uptime" in info message
