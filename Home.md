@@ -347,7 +347,7 @@ When supplying a malformed color string then it will crash the controller result
 
 # Change History
 4.0.0-rc4
-* Bugfix: actually use `config-color-colortemp-cw` and `config-color-colortemp-ww` as range for color temperature
+* Bugfix: actually use `config-color-colortemp-cw` and `config-color-colortemp-ww` as range for color temperature (only hardcore values 2700 and 6000 were used)
 
 4.0.0-rc2
 * Bugifx: switch back to regular PCM implementation due to subtle flickering when fading
