@@ -345,12 +345,10 @@ Otherwise the value has to be a color string matching the format `<hue>,<sat>,<v
 *WARNING for firmwares vbs33b to vbs35b*
 When supplying a malformed color string then it will crash the controller resulting in an infinite boot loop which needs to be fixed by a serial flash. So make sure to only supply a color string in the format described above!
 
-## Secured API
-The JSON API can be secured by HTTP basic authentication (https://tools.ietf.org/html/rfc2617). When enabled then only HTTP requests providing a valid authentication header will be accepted.
+## Secured API (>= 4.1.0)
+The JSON API can be secured by HTTP basic authentication (https://tools.ietf.org/html/rfc2617). When enabled then only HTTP requests providing a valid authentication header will be accepted. The username provided in requests is ignored, only the password gets validated.
 
-Before enabling the security option make sure to set your personal password using the `config-security-api_password` (otherwise you might not be able to access the device anymore - factory reset needed). There is no username, only password. The username provided in requests is ignored.
-
-The security option can be enabled/disabled using `config-security-api_secured`.
+The security option can be enabled/disabled using `config-security-api_secured`. The password can be set using `config-security-api_password`. NOTE: When enabling the option then in the same request also `config-security-api_password` **has** to be included. `config-security-api_password` can never be set separately. I can only be set within a request that also enables the security option.
 
 # Change History
 4.0.0-rc4
