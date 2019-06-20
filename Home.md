@@ -351,6 +351,10 @@ The JSON API can be secured by HTTP basic authentication (https://tools.ietf.org
 The security option can be enabled/disabled using `config-security-api_secured`. The password can be set using `config-security-api_password`. NOTE: When enabling the option then in the same request also `config-security-api_password` **has** to be included. `config-security-api_password` can never be set separately. I can only be set within a request that also enables the security option.
 
 # Change History
+4.1.0-rc1
+* Feature: Enable secured API option
+* Feature: Sming updated to 3.8.0
+
 4.0.0-rc4
 * Bugfix: actually use `config-color-colortemp-cw` and `config-color-colortemp-ww` as range for color temperature (only hardcore values 2700 and 6000 were used)
 
