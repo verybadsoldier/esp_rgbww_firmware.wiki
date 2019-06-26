@@ -351,7 +351,7 @@ The JSON API can be secured by HTTP basic authentication (https://tools.ietf.org
 The security option can be enabled/disabled using `config-security-api_secured`. The password can be set using `config-security-api_password`. NOTE: When enabling the option then in the same request also `config-security-api_password` **has** to be included. `config-security-api_password` can never be set separately. I can only be set within a request that also enables the security option.
 
 ## Hardware Push Buttons (>= 4.2.0)
-Push buttons can be connected to arbitrary GPIOs to toggle the device on and off and can be configured using the config setting `general/buttons_config`. Enter a comma-separated list of pin numbers that should be used as hardware buttons (e.g. `2,9,16`).
+Push buttons can be connected to arbitrary GPIOs to toggle the device on and off and can be configured using the config setting `general/buttons_config`. After changing this setting a restart is required. Enter a comma-separated list of pin numbers that should be used as hardware buttons (e.g. `2,9,16`).
 Debounce timeout can be configured with config setting `general/buttons_debounce_ms` (default: `50` ms).
 
 # Change History
