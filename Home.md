@@ -355,7 +355,7 @@ Push buttons can be connected to arbitrary GPIOs to toggle the device on and off
 Debounce timeout can be configured with config setting `general/buttons_debounce_ms` (default: `50` ms).
 
 # Change History
-4.2.0
+4.2.0-rc1
 * Feature: Support for hardware push buttons
 
 4.1.1-rc1
