@@ -7,4 +7,4 @@ When supplying a malformed color string then it will crash the controller result
 
 
 ***
-Version: `>= vbs33)`
+Version: `>= vbs33`
