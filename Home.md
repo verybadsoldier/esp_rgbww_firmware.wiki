@@ -288,35 +288,3 @@ There are now 4 queue policies available. The queue policy decides about how the
   "q" : "front"
 }
 ```
-
-## Output Pin Configuration
-The firmware was initially designed to run on the PCB designed by mrpj (project founder) on an `ESP-12F`. The default output pin configuration is designed accordingly. However it is possible to use the firmware for other ESP-based boards as well (for example `Wemos D1 mini` based).
-
-Using another board might need a different output pin configuration. This can be done by modifying the config parameter `pin_config`. 
-
-The value is a comma-seperated string of five numbers. Each number is indicating a pin number used for a specific output channel. The order is `red`, `green`, `blue`, `warmwhite`, `coldwhite`. A custom string suitable for any custom pin configuration can be entered as needed.
-
-
-**Example pin configurations:**
-
-| Chip Type     | Pin Configuration String |
-| -- | -- |
-| mrpj PCB (ESP-12 E/F)  | 13,12,14,5,4  |
-| Shojo PCB (WemosD1 mini) | 14,4,5,15,12 |
-
-## Startup Color (>= vbs33)
-The initial color shown after boot can be configured using the config parameter `color/startup_color`. When the value is `last` then the the controller will regularly save the current color to the flash and will restore this last seen color upon boot.
-
-Otherwise the value has to be a color string matching the format `<hue>,<sat>,<val>` or `<hue>,<sat>,<val>,<ct>`. This will result in a fixed color which is shown on every boot. In this mode no color states will be written to flash at runtime.
-
-*WARNING for firmwares vbs33b to vbs35b*
-When supplying a malformed color string then it will crash the controller resulting in an infinite boot loop which needs to be fixed by a serial flash. So make sure to only supply a color string in the format described above!
-
-## Secured API (>= 4.1.0)
-The JSON API can be secured by HTTP basic authentication (https://tools.ietf.org/html/rfc2617). When enabled then only HTTP requests providing a valid authentication header will be accepted. The username provided in requests is ignored, only the password gets validated.
-
-The security option can be enabled/disabled using `config-security-api_secured`. The password can be set using `config-security-api_password`. NOTE: When enabling the option then in the same request also `config-security-api_password` **has** to be included. `config-security-api_password` can never be set separately. I can only be set within a request that also enables the security option.
-
-## Hardware Push Buttons (>= 4.2.0)
-Push buttons can be connected to arbitrary GPIOs to toggle the device on and off and can be configured using the config setting `general/buttons_config`. After changing this setting a restart is required. Enter a comma-separated list of pin numbers that should be used as hardware buttons (e.g. `2,9,16`).
-Debounce timeout can be configured with config setting `general/buttons_debounce_ms` (default: `50` ms).
