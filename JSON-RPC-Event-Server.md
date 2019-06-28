@@ -1,4 +1,3 @@
-# JSON-RPC Event Server
 A TCP server running on port 9090 publishes event messages to all connected clients (max. 4 clients). All messages have an ID which is an integer incremented with every message.
 
 The server can be enabled/disabled by using the configuration setting `events/server_enabled`.
