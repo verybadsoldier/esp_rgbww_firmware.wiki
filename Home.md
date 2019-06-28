@@ -41,30 +41,6 @@ Be aware that this is currently not a secure HTTPS connection and MITM attacks a
 # Description of Modifications
 ___
 
-## MQTT
-The device can connect to an MQTT broker to receive and publish messages. MQTT can be enabled using the config setting `network/mqtt-enabled`. The MQTT broker can be configured using the settings:
-```
-network/mqtt-server
-network/mqtt-port
-network/mqtt-username
-network/mqtt-password
-```
-MQTT is currently used to synchronize multiple devices (see next chapter for details) and to publish events indicating finished animations.
-
-When the controller publishes messages to the broker then the used topic always begins with a configurable prefix followed by the device name. It will have this format:
-```
-<prefix>/<device_name>/<message_specific_topic>
-```
-
-The `prefix` can be configured using the configuration setting `network/mqtt-topic_base`. `device_name` is configured in `general/device_name`.
-
-**Example:**
-
-If the `topic_prefix` is set to `myHome/kitchen` and device name is `led1` then the topic used to publish color commands would be:
-```myHome/kitchen/led1/command```
-
-
-
 ## Independent Animation Channels
 Each channel (H,S,V,CT, R,G,V,WW,CW) is split up into completely independent entities having their own animation queues. So while an animation is running on one channel the queues of the other channels can be altered without affecting the running animation. So for example you can issue a hue fade which is running for some time. While it is running you can decide to turn down the brightness (also with a fade if you wish) without affecting the hue animation.
 
