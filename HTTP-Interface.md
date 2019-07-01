@@ -1,10 +1,12 @@
-`**This documentation is outdated and does not reflect the current version of the firmware!**`
+The firmware features a HTTP interface which allows full configuration and also the retrieval of the current state. All endpoints accept either the HTTP methods `GET` or `POST` or both. Details are giving in the documentation below.
 
-# JSON Web API
-All API endpoints will either return data/success on a successful request. If a request failed - an error msg will be provided.
+Reasonable HTTP error codes will be returned. Successful requests will be answered with code `200`. If an error occured additionally an error message will be returned in the HTTP body.
+
+The interface uses `JSON` messages for responses and also for the content of the `POST`requests. Examples are provided along with the endpoint documentation.
+
 The API can be secured via HTTP Basic Auth - please send the Credentials via a HTTP Authorization header.
-If the Authorization fails, API Endpoints will return `401` 
-
+If the Authorization fails, API Endpoints will return `401`.
+<TODO: Add better description/link to docs>
 
 ### __GET `/info`__
 Get information about the controller
