@@ -4,9 +4,7 @@ Reasonable HTTP error codes will be returned. Successful requests will be answer
 
 The interface uses `JSON` messages for responses and also for the content of the `POST`requests. Examples are provided along with the endpoint documentation.
 
-The API can be secured via HTTP Basic Auth - please send the Credentials via a HTTP Authorization header.
-If the Authorization fails, API Endpoints will return `401`.
-<TODO: Add better description/link to docs>
+The API can be secured via HTTP Basic Authentication. For details see here: [For details see here](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/HTTP-Basic-Authentication)
 
 ### __GET `/info`__
 Get information about the controller
