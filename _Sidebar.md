@@ -3,7 +3,7 @@
   * Interfaces
     * [HTTP](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/HTTP-Interface)
     * [MQTT](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/MQTT)
-    * [TCP](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/JSON-RPC-Event-Server)
+    * [JSON RPC Event Server](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/JSON-RPC-Event-Server)
   * [JSON Color Commands API](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/2.1-JSON-API-reference)
       * fff
   * Features
