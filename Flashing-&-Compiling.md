@@ -43,6 +43,10 @@ If you want to include the webapplication, you also need:
   - `git submodul update --init`
   - Clone the `esp-open-sdk` to a separate directory: `https://github.com/pfalcon/esp-open-sdk`
 
+2. Get `esp-open-sdk`
+  - `git clone --recursive https://github.com/pfalcon/esp-open-sdk`
+  - `make STANDALONE=n VENDOR_SDK=2.1.0-18-g61248df` (we use `STANDALONE=n` to build only the toolchain as we use the SDK that comes bundled with `Sming`)
+
 2. Setup your development environments
   - Export the environment variable `SMING_HOME` to the Sming/Sming directory inside the cloned directory (e.g. `export SMING_HOME=/home/me/esp_rgbww_firmware/Sming/Sming`)
   - export `ESP_HOME` pointing to the directory of the `esp-open-sdk`
