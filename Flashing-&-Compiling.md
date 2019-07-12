@@ -40,11 +40,12 @@ If you want to include the webapplication, you also need:
 #### Steps
 1. Clone the repository
   - Clone the firmware repository to your local filesystem using `git clone --recursive`.
-  - `cd Sming;git submodul update --init`
+  - `git submodul update --init`
+  - Clone the `esp-open-sdk` to a separate directory: `https://github.com/pfalcon/esp-open-sdk`
 
 2. Setup your development environments
   - Export the environment variable `SMING_HOME` to the Sming/Sming directory inside the cloned directory (e.g. `export SMING_HOME=/home/me/esp_rgbww_firmware/Sming/Sming`)
-  - export `ESP_HOME` pointing to the directory of `esp-open-sdk`
+  - export `ESP_HOME` pointing to the directory of the `esp-open-sdk`
   - export `SDK_BASE` pointing to Sming's SDK directory e.g. `SDK_BASE=/home/me/Projects/esp_rgbww_firmware/Sming/Sming/third-party/ESP8266_NONOS_SDK/`
   - cd into `Sming/Sming` and do `make`
   - cd into the projects home directory and do `make`
