@@ -43,11 +43,16 @@ If you want to include the webapplication, you also need:
   - `git submodul update --init`
   - Clone the `esp-open-sdk` to a separate directory: `https://github.com/pfalcon/esp-open-sdk`
 
-2. Get `esp-open-sdk`
+2. Compile `esp-open-sdk`
   - `git clone --recursive https://github.com/pfalcon/esp-open-sdk`
   - `make STANDALONE=n VENDOR_SDK=2.1.0-18-g61248df` (we use `STANDALONE=n` to build only the toolchain as we use the SDK that comes bundled with `Sming`)
 
-2. Setup your development environments
+or
+
+2. Download `esp-open-sdk` (Linux only)
+  - Instead of compiling the `esp-open-sdk` yourself you can download binaries of the toolchain from here (https://github.com/nodemcu/nodemcu-firmware/raw/2d958750b56fc60297f564b4ec303e47928b5927/tools/esp-open-sdk.tar.xz)
+
+3. Setup your development environments
   - Export the environment variable `SMING_HOME` to the Sming/Sming directory inside the cloned directory (e.g. `export SMING_HOME=/home/me/esp_rgbww_firmware/Sming/Sming`)
   - export `ESP_HOME` pointing to the directory of the `esp-open-sdk`
   - export `SDK_BASE` pointing to Sming's SDK directory e.g. `SDK_BASE=/home/me/Projects/esp_rgbww_firmware/Sming/Sming/third-party/ESP8266_NONOS_SDK/`
@@ -55,10 +60,10 @@ If you want to include the webapplication, you also need:
   - cd into the projects home directory and do `make`
   
   - Furher documentation regarding compilation of Sming: https://github.com/SmingHub/Sming
-3. Webinterface
+4. Webinterface
   - Ready-To-Use webinterface is included in the checkout.
 
-4. Make and Flash  
+5. Make and Flash  
   If you have followed the instructions until here, you can now compile your own version of the firmware via running `make flash`
 
 After successfully flashing it is _recommended to reset the controller_ (via reset button or by cycling the power)
