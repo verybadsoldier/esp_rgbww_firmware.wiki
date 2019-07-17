@@ -465,3 +465,34 @@ Values for h,s,v see `GET /color`
 ```
 { "error": "error msg" }
 ```
+<br><br>
+### __POST `/stop`__
+### __POST `/pause`__
+### __POST `/continue`__
+### __POST `/skip`__
+These are all channel animation controls. They can either affect all channels or just the channels specified by the `channels` parameter (if specified).
+
+* stop - Stops an animation and clears the animation queues.
+* pause - Pauses an animation as it is but won't clear any queues. Animation can be continued by issuing `continue`.
+* continue - Continue a paused animation.
+* skip - Skips the currently running animation and executes the next animation in the queue (if any).
+
+##### Request body
+(application/json)  
+```
+{
+  "channels": ['h', 's']
+}
+```
+
+##### Response
+
+* In case of success
+200 OK (application/json)
+
+```
+{ "success" : true }
+```
+<br><br>
+### __POST `/blink`__
+Executes a blink on the controller. The blink can be executed on all channels or only on particular channels. 
