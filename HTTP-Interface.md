@@ -220,9 +220,9 @@ Receive the current configuration values
 ```
 
 For security purposes all passwords (mqtt, api, accesspoint) will be omitted
-<br>
+<br><br>
 ### __POST `/config`__
-Change configuration values
+Change configuration values. The message can contain one or more configuration values.
 
 ##### Request body
 (application/json)  
@@ -285,9 +285,9 @@ Issue system commands
 { "cmd": "cmd_to_execute" }
 ```
 Valid commands are:
-* restart
-* reset
-* forget_wifi
+* restart - reboot the controller
+* reset - clear all config parameters (factory reset)
+* forget_wifi - clear WiFi configuration (opens an access point)
 * stop_ap
 * start_ap
 * stopapandrestart 
@@ -315,25 +315,16 @@ Initialize OTA update
 (application/json)  
 ```
 {
-"rom": {
-    "version": "0.1.2",
-    "url": "http://patrickjahns.github.io/esp_rgbww_firmware/release/rom0.bin"
+  "rom": {
+    "url": "http://rgbww.dronezone.de/release/rom0.bin"
   },
-"webapp": {
-    "version":"0.1.3",
-    "url":[
-      "http://patrickjahns.github.io/esp_rgbww_firmware/release/init.html.gz",
-      "http://patrickjahns.github.io/esp_rgbww_firmware/release/index.html.gz",
-      "http://patrickjahns.github.io/esp_rgbww_firmware/release/app.min.css.gz",
-      "http://patrickjahns.github.io/esp_rgbww_firmware/release/app.min.js.gz"
-    ]
+  "spiffs": {
+    "url": "http://rgbww.dronezone.de/release/spiff_rom.bin"
   }
 }
 ```
-It is possible to only update the rom/firmware or the webapplication by omitting the other one.
+Both elements `rom` and `spiffs` have to be present and both have to have a field `url`.
 
-The latest json for the OTA is hosted at github at:
-http://patrickjahns.github.io/esp_rgbww_firmware/release/version.json
 ##### Response
 
 * In case of success
@@ -350,6 +341,7 @@ http://patrickjahns.github.io/esp_rgbww_firmware/release/version.json
 { "error": "error msg" }
 ```
 <br>
+
 ### __GET `/update`__
 Receive information on the current update process  
 ##### Response
@@ -369,45 +361,37 @@ Values are:
 
 For more verbose information on the OTA progress a serial connection to the controller is required
 <br><br>
-### __GET `/color?mode=`__
-Return the current color values  
-
-##### Query paramater
-* mode - [hsv/raw]
-change the mode for the colorinformation to be returned
+### __GET `/color`__
+Return the current color values for the two modes `HSV` and `RAW`.
 
 ##### Response
 200 OK (application/json)
 
-##### mode=hsv
 ```
-{
-  "hsv": {
-    "h": 200.1,
-    "s": 100.0,
-    "v": 50.0,
-    "ct": 480
-  }
+{  
+   "raw":{  
+      "r":0,
+      "g":0,
+      "b":0,
+      "ww":0,
+      "cw":0
+   },
+   "hsv":{  
+      "h":126.98,
+      "s":96.97,
+      "v":0.00,
+      "ct":3180
+   }
 }
 ```
+##### hsv
 * h - hue (float) [0.0 - 360.0]
 * s - saturation (float) [0.0 - 100.0]
 * v - value (float) [0.0 - 100.0]
 * ct - color temperature mirek (int) [100 - 500] 
-<br>
-<br>
-##### mode=raw
-```
-{
-  "raw":{
-    "r":378,
-    "g":294,
-    "b":0,
-    "ww":0,
-    "cw":0
-  }
-}
-```
+
+##### raw
+
 * r - value of red channel [0 - 1023]
 * g - value of green channel [0 - 1023]
 * b - value of blue channel [0 - 1023]
