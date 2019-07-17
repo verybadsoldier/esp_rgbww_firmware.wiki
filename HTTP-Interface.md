@@ -472,10 +472,13 @@ Values for h,s,v see `GET /color`
 ### __POST `/skip`__
 These are all channel animation controls. They can either affect all channels or just the channels specified by the `channels` parameter (if specified).
 
-* stop - Stops an animation and clears the animation queues.
-* pause - Pauses an animation as it is but won't clear any queues. Animation can be continued by issuing `continue`.
-* continue - Continue a paused animation.
-* skip - Skips the currently running animation and executes the next animation in the queue (if any).
+* `stop` - Stops an animation and clears the animation queues.
+* `pause` - Pauses an animation as it is but won't clear any queues. Animation can be continued by issuing `continue`.
+* `continue` - Continue a paused animation.
+* `skip` - Skips the currently running animation and executes the next animation in the queue (if any).
+
+Optional parameters:
+* `channels` - Channeles to affect
 
 ##### Request body
 (application/json)  
@@ -499,10 +502,10 @@ Executes a blink on the controller.
 
 Optional parameters:
 * `channels` - channels to blink 
-* `q` - queue flag
-* `r` - requeue flag
-* `t` - ramp time
-* `s` - speed
+* `q` - Queue flag
+* `r` - Requeue flag
+* `t` - Ramp time
+* `s` - Speed
 
 ##### Request body
 (application/json)  
@@ -512,6 +515,18 @@ Optional parameters:
   "t": 1500
 }
 ```
+
+##### Response
+
+* In case of success
+200 OK (application/json)
+
+```
+{ "success" : true }
+```
+<br><br>
+### __POST `/toggle`__
+Toggles the controller on/off.
 
 ##### Response
 
