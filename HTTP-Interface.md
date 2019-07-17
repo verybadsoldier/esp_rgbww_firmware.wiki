@@ -495,13 +495,21 @@ These are all channel animation controls. They can either affect all channels or
 ```
 <br><br>
 ### __POST `/blink`__
-Executes a blink on the controller. A blink means either turning a channel to full bright or to off (depending on the current status). The blink can be executed on all channels or only on particular channels. Also the regular color command parameters `q`, `r`, `n`, `t` and `s` are applicable (see `color` command for details).
+Executes a blink on the controller.
+
+Optional parameters:
+* `channels` - channels to blink 
+* `q` - queue flag
+* `r` - requeue flag
+* `t` - ramp time
+* `s` - speed
 
 ##### Request body
 (application/json)  
 ```
 {
-  "channels": ['h', 's']
+  "channels": ['h', 's'],
+  "t": 1500
 }
 ```
 
