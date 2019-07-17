@@ -12,27 +12,31 @@ Get information about the controller
 ##### Response
 200 OK (application/json)
 ```
-{
- "deviceid": "14081297",
- "firmware": "0.2.3",
- "git_version":"0.2.3-3-ge0db-dirty",
- "git_date":"2016-04-18",
- "config_version": 1,
- "sming": 2.1,
- "rgbww":{
-    "version":"0.8.0",
-    "queuesize":50
+{  
+   "deviceid":"538282",
+   "current_rom":"0",
+   "git_version":"4.2.0-rc1",
+   "git_date":"2019-06-26",
+   "webapp_version":"0.3.3-shojo7",
+   "sming":"3.8.0",
+   "event_num_clients":1,
+   "uptime":321540,
+   "heap_free":22536,
+   "rgbww":{  
+      "version":"0.9.0",
+      "queuesize":100
+   },
+   "connection":{  
+      "connected":true,
+      "ssid":"hsync",
+      "dhcp":true,
+      "ip":"192.168.2.53",
+      "netmask":"255.255.255.0",
+      "gateway":"192.168.2.1",
+      "mac":"a020a60836aa"
    }
- "connection": {
-    "connected": true,
-    "ssid": "network1",
-    "dhcp": true,
-    "ip": "192.168.1.100",
-    "netmask": "255.255.255.0",
-    "gateway": "192.168.1.1",
-    "mac": "fe:as:01:be:a2"
-  }
 }
+
 ```
 <br><br>
 ### __GET `/ping`__
@@ -75,7 +79,7 @@ the body can be empty
 { "success" : true }
 ``` 
 <br><br>
-### __POST /connect__
+### __POST `/connect`__
 Connect to specified network  
 
 ##### Request body
@@ -93,7 +97,8 @@ Password can be omitted for open networks
 { 'success' : true }
 ``` 
 <br>
-### __GET /connect__
+
+### __GET `/connect`__
 Return information about connection attempt  
   
 ##### Response
@@ -134,51 +139,83 @@ Receive the current configuration values
 200 OK (application/json)
 
 ```
-{
-"network":{
-  "connection":{
-    "dhcp":true,
-    "ip":"0.0.0.0",
-    "netmask":"0.0.0.0",
-    "gateway":"0.0.0.0"
+{  
+   "network":{  
+      "connection":{  
+         "dhcp":true,
+         "ip":"0.0.0.0",
+         "netmask":"0.0.0.0",
+         "gateway":"0.0.0.0"
+      },
+      "ap":{  
+         "secured":false,
+         "password":"rgbwwctrl",
+         "ssid":""
+      },
+      "mqtt":{  
+         "enabled":true,
+         "server":"mqtt_host",
+         "port":1883,
+         "username":"",
+         "password":"",
+         "topic_base":"home/"
+      }
    },
-  "ap":{
-    "secured":false,
-    "ssid":"RGBWW14081297"
+   "color":{  
+      "outputmode":3,
+      "startup_color":"last",
+      "hsv":{  
+         "model":0,
+         "red":0.00,
+         "yellow":0.00,
+         "green":0.00,
+         "cyan":0.00,
+         "blue":0.00,
+         "magenta":0.00
+      },
+      "brightness":{  
+         "red":100,
+         "green":100,
+         "blue":100,
+         "ww":100,
+         "cw":100
+      },
+      "colortemp":{  
+         "ww":2700,
+         "cw":6000
+      }
    },
-  "mqtt":{
-    "enabled":false,
-    "server":"",
-    "port":0,
-    "username":"",
+   "security":{  
+      "api_secured":false
+   },
+   "ota":{  
+      "url":"http://rgbww.dronezone.de/release/version.json"
+   },
+   "sync":{  
+      "clock_master_enabled":true,
+      "clock_master_interval":30,
+      "clock_slave_enabled":false,
+      "clock_slave_topic":"home/led1/clock",
+      "cmd_master_enabled":true,
+      "cmd_slave_enabled":false,
+      "cmd_slave_topic":"home/led1/command",
+      "color_master_enabled":false,
+      "color_master_interval_ms":0,
+      "color_slave_enabled":false,
+      "color_slave_topic":"home/led1/color"
+   },
+   "events":{  
+      "color_interval_ms":500,
+      "color_mininterval_ms":500,
+      "server_enabled":true,
+      "transfin_interval_ms":1000
+   },
+   "general":{  
+      "device_name":"myLed",
+      "pin_config":"13,12,14,5,4",
+      "buttons_config":"",
+      "buttons_debounce_ms":50
    }
-  },
-  "color":{
-    "outputmode":0,
-    "hsv":{
-      "model":0,
-      "red":0.00,
-      "yellow":0.00,
-      "green":0.00,
-      "cyan":0.00,
-      "blue":0.00,
-      "magenta":0.00
-    },
-    "brightness":{
-      "red":100,
-      "green":100,
-      "blue":100,
-      "ww":100,
-      "cw":100
-    },
-    "colortemp":{
-      "ww":2700,
-      "cw":6000
-    }
-  },
-  "security":{
-    "api_secured":false
-  }
 }
 ```
 
@@ -222,6 +259,7 @@ For changing the passwords, please add the respective fields
 [...]
 ```
 <br>
+
 ##### Response
 
 * In case of success
