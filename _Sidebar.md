@@ -18,5 +18,5 @@
     * [Relative Color Values](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Relative-Color-Values)
     * [Named Animations](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Named-Animations)
     * [Requeue Flag](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Requeue-Flag)
+    * [Startup Color](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Startup-Color)
   * [Release History](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Release-History)
-  * [Startup Color](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Startup-Color)
