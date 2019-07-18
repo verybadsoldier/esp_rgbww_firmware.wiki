@@ -4,7 +4,6 @@
     * [HTTP](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/HTTP-Interface)
     * [MQTT](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/MQTT)
     * [JSON RPC Event Server](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/JSON-RPC-Event-Server)
-  * [JSON Color Commands API](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/2.1-JSON-API-reference)
   * Features
     * [Output Pin Configuration](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Output-Pin-Configuration)
     * [Hardware Push Buttons](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Hardware-Push-Buttons)
