@@ -285,12 +285,11 @@ Issue system commands
 { "cmd": "cmd_to_execute" }
 ```
 Valid commands are:
-* restart - reboot the controller
-* reset - clear all config parameters (factory reset)
-* forget_wifi - clear WiFi configuration (opens an access point)
-* stop_ap
-* start_ap
-* stopapandrestart 
+* `restart` - reboot the controller
+* `reset` - clear all config parameters (factory reset)
+* `forget_wifi` - clear WiFi configuration (opens an access point)
+* `stop_ap` - stops the access point
+* `switch_rom` - switches the currently active boot ROM slot
 
 To enable system debugging it is also possible to send
 ```
@@ -385,18 +384,17 @@ Return the current color values for the two modes `HSV` and `RAW`.
 }
 ```
 ##### hsv
-* h - hue (float) [0.0 - 360.0]
-* s - saturation (float) [0.0 - 100.0]
-* v - value (float) [0.0 - 100.0]
-* ct - color temperature mirek (int) [100 - 500] 
+* `h` - hue (float) [0.0 - 360.0]
+* `s` - saturation (float) [0.0 - 100.0]
+* `v` - value (float) [0.0 - 100.0]
+* `ct` - color temperature mirek (int) [100 - 500] 
 
 ##### raw
-
-* r - value of red channel [0 - 1023]
-* g - value of green channel [0 - 1023]
-* b - value of blue channel [0 - 1023]
-* ww - value of warm white channel [0 - 1023]
-* cw - value of cold white channel [0 - 1023]
+* `r` - value of red channel [0 - 1023]
+* `g` - value of green channel [0 - 1023]
+* `b` - value of blue channel [0 - 1023]
+* `ww` - value of warm white channel [0 - 1023]
+* `cw` - value of cold white channel [0 - 1023]
 <br>
 <br>
 
@@ -423,12 +421,15 @@ Change the color
 }
 ```
 Values for h,s,v see `GET /color`
-* ct - color temperatur in mirek [100 - 500] or kelvin [2000 - 10000]
-* cmd - [fade/solid] fade to the new color in time t or show color for period t (cmd=solid)
-* t - time (ms), the amount of time in which a transition takes place to the new color
-* q - queue(true/false), if the transition should be queued or executed directly
-* d - direction(1/0), if the transition should be via the shortest (1) or longest(0) distance between two colors  
-<br>
+* `ct` - color temperatur in mirek [100 - 500] or kelvin [2000 - 10000]
+* `cmd` - [`fade`/`solid`] fade to the new color in time t or show color for period t (cmd=solid)
+* `t` - time (ms), the amount of time in which a transition takes place to the new color ([Ramp Speed](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Ramp-Speed))
+* `s` - speed at which the transition will be executed ([Ramp Speed](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Ramp-Speed))
+* `q` - queue policy ([Queue Policy](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Queue-Policies))
+* `d` - direction(1/0), if the transition should be via the shortest (1) or longest(0) distance between two colors
+* `r` - requeue flag ([Requeue Flag](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Requeue-Flag))
+* `name` - animation name ([Named Animations](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Named-Animations))
+* `channels` - target channels ([Independent Animation Channels](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Independent-Animation-Channels))
 <br>
 
 ##### RAW
