@@ -12,7 +12,6 @@
     * [Blink Command](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Blink-Command)
     * [Ramp Speed](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Ramp-Speed)
     * [Queue Policies](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Queue-Policies)
-    * [Channel Animation Control](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Channel-Animation-Control)
     * [Relative Color Values](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Relative-Color-Values)
     * [Named Animations](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Named-Animations)
     * [Requeue Flag](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Requeue-Flag)
