@@ -56,14 +56,13 @@ or
   - Export the environment variable `SMING_HOME` to the Sming/Sming directory inside the cloned directory (e.g. `export SMING_HOME=/home/me/esp_rgbww_firmware/Sming/Sming`)
   - export `ESP_HOME` pointing to the directory of the `esp-open-sdk`
   - export `SDK_BASE` pointing to Sming's SDK directory e.g. `SDK_BASE=/home/me/Projects/esp_rgbww_firmware/Sming/Sming/third-party/ESP8266_NONOS_SDK/`
-  - cd into `Sming/Sming` and do `make`
-  - cd into the projects home directory and do `make`
-  
-  - Furher documentation regarding compilation of Sming: https://github.com/SmingHub/Sming
+  - cd into `Sming/Sming` and do `make` (Further documentation regarding compilation of Sming: https://github.com/SmingHub/Sming)
+
 4. Webinterface
   - Ready-To-Use webinterface is included in the checkout.
 
 5. Make and Flash  
-  If you have followed the instructions until here, you can now compile your own version of the firmware via running `make flash`
+  - If you have followed the instructions until here, you can now compile your own version of the firmware via running `make`. Use `make flash` to also flash the firmware to the controller after compilation.
+  - Find the compiled binaries in `./out/firmware`
 
 After successfully flashing it is _recommended to reset the controller_ (via reset button or by cycling the power)
