@@ -399,12 +399,11 @@ Return the current color values for the two modes `HSV` and `RAW`.
 <br>
 
 ### __POST `/color`__
-Change the color  
+Change the color. The command must either contain a `hsv` or `raw` object on the top level. The controller will immediately switch to this mode (see [Independent Animation Channels](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Independent-Animation-Channels) for details).
 
 #### Request body
 (application/json)  
 
-##### HSV
 ```
 { 
   "hsv": {
@@ -420,7 +419,7 @@ Change the color
   
 }
 ```
-Values for h,s,v see `GET /color`
+Values for h, s, v, r, g, b, cw, ww see `GET /color`
 * `ct` - color temperatur in mirek [100 - 500] or kelvin [2000 - 10000]
 * `cmd` - [`fade`/`solid`] fade to the new color in time t or show color for period t (cmd=solid)
 * `t` - time (ms), the amount of time in which a transition takes place to the new color ([Ramp Speed](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Ramp-Speed))
@@ -430,42 +429,7 @@ Values for h,s,v see `GET /color`
 * `r` - requeue flag ([Requeue Flag](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Requeue-Flag))
 * `name` - animation name ([Named Animations](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Named-Animations))
 * `channels` - target channels ([Independent Animation Channels](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Independent-Animation-Channels))
-<br>
 
-##### RAW
-```
-{ 
-  "raw": {
-   "r": 600,
-   "g": 600,
-   "b": 0,
-   "ww": 0,
-   "cw": 1023
-  },
-  cmd: "fade",
-  "t": 600,
-  "q": false
-  
-}
-```
-* cmd - [fade/solid] fade to the new color in time t or show color for period t (cmd=solid)
-* t - time (ms), the amount of time in which a transition takes place to the new color
-* q - queue(true/false), if the transition should be queued or executed directly
-
-##### Response
-* In case of success
-200 OK (application/json)
-
-```
-{ "success" : true }
-```
-
-* In case of error
-
-400 BAD REQUEST (application/json)
-```
-{ "error": "error msg" }
-```
 <br><br>
 ### __POST `/stop`__
 ### __POST `/pause`__
