@@ -2,7 +2,7 @@ Push buttons can be connected to arbitrary GPIOs to toggle the device on and off
 
 Debounce timeout can be configured with config setting `general/buttons_debounce_ms` (default: `50` ms).
 
-NOTE: Due internal pull-up resistors there is no need to connect your own external resistors.
+NOTE: Due to internal pull-up resistors there is no need to connect your own external resistors.
 
 ***
 
