@@ -7,7 +7,7 @@
   * Features
     * [Output Pin Configuration](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Output-Pin-Configuration)
     * [Hardware Push Buttons](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Hardware-Push-Buttons)
-    * [Device Synchronization](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Device-Synchronization---Slave-Mode)
+    * [Device Synchronization](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Device-Synchronization)
     * [Independent Animation Channels](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Independent-Animation-Channels)
     * [Blink Command](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Blink-Command)
     * [Ramp Speed](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Ramp-Speed)
