@@ -1,5 +1,3 @@
-# Release History
-
 4.3.0-rc1 [06/11/2019]
 * Bugfix: Improved stability of Wifi reconnection behavior
 * Bugfix: Removed DNS server due to stability issue (controller can only accessed by IP now)
