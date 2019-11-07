@@ -1,25 +1,40 @@
-4.3.0-rc1 [06/11/2019]
+**4.3.0-rc1**
+
+[06/11/2019]
+
 * Bugfix: Improved stability of Wifi reconnection behavior
 * Bugfix: Removed DNS server due to stability issue (controller can only accessed by IP now)
 * Feature: Sming updated to 4.0.0
 
-4.2.0-rc1
+***
+
+**4.2.0-rc1**
 * Feature: Support for hardware push buttons
 
-4.1.1-rc1
+***
+
+**4.1.1-rc1**
 * Fix: Workaround for up to 500 ms delayed MQTT messages
 
-4.1.0-rc1
+***
+
+**4.1.0-rc1**
 * Feature: Enable secured API option
 * Feature: Sming updated to 3.8.0
 
-4.0.0-rc4
+***
+
+**4.0.0-rc4**
 * Bugfix: actually use `config-color-colortemp-cw` and `config-color-colortemp-ww` as range for color temperature (only hardcore values 2700 and 6000 were used)
 
-4.0.0-rc2
+***
+
+**4.0.0-rc2**
 * Bugifx: switch back to regular PCM implementation due to subtle flickering when fading
 
-...
+
+***
+
 
 -vbs30:
 * Feature: webapp updated to shojo6 (thanks!)
@@ -72,7 +87,7 @@ ___
 * device synchronization by commands (MQTT)
 * device synchronization by direct color (MQTT)
 * clock synchronization (MQTT)
-___
+
 -vbs1b
 * seperated channels featuring independently controllable and animated queues
 * JSON-RPC event server notfiying about state changes via TCP (like current color and fade events)
