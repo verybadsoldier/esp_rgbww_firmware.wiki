@@ -1,5 +1,10 @@
 # Release History
 
+4.3.0-rc1 [06/11/.2019]
+* Bugfix: Improved stability of Wifi reconnection behavior
+* Bugfix: Removed DNS server due to stability issue (controller can only accessed by IP now)
+* Feature: Sming updated to 4.0.0
+
 4.2.0-rc1
 * Feature: Support for hardware push buttons
 
