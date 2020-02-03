@@ -1,3 +1,11 @@
+**4.3.1-rc1**
+
+[03/02/2020]
+
+* Bugfix: Corretly maintain sync by actually use sync clock data
+
+***
+
 **4.3.0-rc1**
 
 [06/11/2019]
