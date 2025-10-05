@@ -421,11 +421,11 @@ Change the color. The command must either contain a `hsv` or `raw` object on the
 ```
 Values for h, s, v, r, g, b, cw, ww see `GET /color`
 * `ct` - color temperatur in mirek [100 - 500] or kelvin [2000 - 10000]
-* `cmd` - [`fade`/`solid`] fade to the new color in time t or show color for period t (cmd=solid)
+* `cmd` - [`fade`/`solid`] fade to the new color in time t or show color for period t (solid), (default=solid)
 * `t` - time (ms), the amount of time in which a transition takes place to the new color ([Ramp Speed](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Ramp-Speed))
 * `s` - speed at which the transition will be executed ([Ramp Speed](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Ramp-Speed))
-* `q` - queue policy ([Queue Policy](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Queue-Policies))
-* `d` - direction(1/0), if the transition should be via the shortest (1) or longest(0) distance between two colors
+* `q` - queue policy ([Queue Policy](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Queue-Policies)) (default=single)
+* `d` - direction(1/0), if the transition should be via the shortest (1) or longest(0) distance between two colors (default=1)
 * `r` - requeue flag ([Requeue Flag](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Requeue-Flag))
 * `name` - animation name ([Named Animations](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Named-Animations))
 * `channels` - target channels ([Independent Animation Channels](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Independent-Animation-Channels))
