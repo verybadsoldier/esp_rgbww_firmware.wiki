@@ -17,4 +17,5 @@
     * [Requeue Flag](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Requeue-Flag)
     * [Startup Color](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Startup-Color)
     * [Multiple Commands in a Request](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Multiple-Commands-in-a-Request)
+    * [Wifi](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Wifi)
   * [Release History](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Release-History)
